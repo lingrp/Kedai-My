@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Malaysia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-bayar">
+        <h2>Maklumat Pesanan</h2>
+        <form id="formPesanan">
+            <label>Nama Penuh:</label>
+            <input type="text" id="nama" placeholder="Nama anda" required>
+
+            <label>Alamat Penghantaran:</label>
+            <textarea id="alamat" placeholder="Alamat lengkap di Malaysia" required></textarea>
+
+            <label>Kaedah Pembayaran:</label>
+            <select id="metode" onchange="pilihPembayaran()">
+                <option value="bank">Bank Transfer (Manual)</option>
+                <option value="qr">DuitNow QR / Touch 'n Go</option>
+            </select>
+
+            <div id="infoBank" class="info-rekening">
+                <p>Sila pindahkan bayaran ke:</p>
+                <h4>ALLIANCE BANK: 060230013022762</h4>
+                <p>Nama Akaun: <strong>NURUL AIN BINTI ABDULLAH</strong></p>
+            </div>
+
+            <div id="infoQR" class="info-rekening" style="display:none;">
+                <p>Sila imbas (scan) QR DuitNow ini:</p>
+                <img src="qr-duitnow.png.jpeg" alt="QR Code" style="width:100%; max-width:200px; display:block; margin:auto;">
+                <p style="text-align:center;"><strong>DuitNow / TNG eWallet</strong></p>
+            </div>
+
+            <div class="total-bayar">
+                <p>Jumlah Perlu Dibayar: <strong>RM 250.00</strong></p>
+            </div>
+
+            <button type="submit" class="btn-konfirmasi">Hantar Bukti ke WhatsApp</button>
+        </form>
+    </div>
+
+    <script>
+        // Fungsi untuk ganti tampilan QR atau Bank
+        function pilihPembayaran() {
+            const metode = document.getElementById('metode').value;
+            const infoBank = document.getElementById('infoBank');
+            const infoQR = document.getElementById('infoQR');
+
+            if (metode === 'qr') {
+                infoQR.style.display = 'block';
+                infoBank.style.display = 'none';
+            } else {
+                infoQR.style.display = 'none';
+                infoBank.style.display = 'block';
+            }
+        }
+
+        document.getElementById('formPesanan').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('nama').value;
+            const alamat = document.getElementById('alamat').value;
+            const metode = document.getElementById('metode').value;
+            const nomorAdmin = "60123456789"; // GANTI: Gunakan kode 60 untuk Malaysia
+
+            const teks = `Salam Admin, saya nak buat bayaran!%0A%0A` +
+                         `*Nama:* ${nama}%0A` +
+                         `*Alamat:* ${alamat}%0A` +
+                         `*Metode:* ${metode.toUpperCase()}%0A` +
+                         `*Jumlah:* RM 250.00%0A%0A` +
+                         `Saya akan lampirkan resit pembayaran selepas ini.`;
+
+            window.location.href = `https://wa.me/${nomorAdmin}?text=${teks}`;
+        };
+    </script>
+</body>
+</html>
